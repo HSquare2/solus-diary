@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhao.solusdiary.mapper.DiaryMapper">
+    <resultMap id="DiaryResultMap" type="com.xinhao.solusdiary.entity.Diary">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="date" column="date"/>
+        <result property="mood" column="mood"/>
+        <result property="content" column="content"/>
+        <result property="mediaUrl" column="media_url"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <insert id="insertDiary" parameterType="com.xinhao.solusdiary.entity.Diary">
+        INSERT INTO diary (user_id, date, content, created_at, updated_at)
+        VALUES (#{userId}, #{date}, #{content}, NOW(), NOW())
+    </insert>
+
+    <select id="getDiariesByUserId" resultMap="DiaryResultMap">
+        SELECT * FROM diary WHERE user_id = #{userId} ORDER BY date DESC
+    </select>
+
+    <select id="getDiariesByMonth" resultMap="DiaryResultMap">
+        SELECT * FROM diary WHERE user_id = #{userId} AND YEAR(date) = #{year} AND MONTH(date) = #{month} ORDER BY date DESC
+    </select>
+
+    <select id="getDiaryByDate" resultMap="DiaryResultMap">
+        SELECT * FROM diary WHERE user_id = #{userId} AND date = #{date}
+    </select>
+
+    <select id="searchDiaries" resultMap="DiaryResultMap">
+        SELECT * FROM diary WHERE user_id = #{userId} AND (content LIKE CONCAT('%', #{keyword}, '%') OR mood LIKE CONCAT('%', #{keyword}, '%')) ORDER BY date DESC
+    </select>
+</mapper> 
